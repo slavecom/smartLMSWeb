@@ -3670,12 +3670,12 @@ ul.crud-links b.ck.C{background:var(--ok)} ul.crud-links b.ck.R{background:var(-
   </table></div>
 
   <h3>장비별 역할 (2026-11-29 기준) <span class="chip ok">사용자 결정 2026-11-29</span></h3>
-  <p class="lead">위 「서버 세 대」와 「DB 접근」 결정을 실제 장비 이름으로 다시 적었습니다. 홈페이지 VPS는 카페24가 아니라 iwinv입니다. 자료(DB)는 iwinv 한 곳에만 두고, LMS에서 받은 파일은 학원 LMS 서버의 도시바 하드 한 곳에 모아 AI 검색(RAG) 자료로 씁니다. 학원 LMS 서버에 DB를 따로 둔 것은 설계와 어긋난 것이어서 바로잡습니다.</p>
+  <p class="lead"><b>원장 정리(2026-11-29): 1. iwinv = 홈페이지 + REST + DB. 2. 학원 LMS 서버 = LMS 화면 + 파일 관리. 3. 맥미니 = 에이전트, 로컬 LLM, Claude CLI, Codex.</b> 위 「서버 세 대」와 「DB 접근」 결정을 실제 장비 이름으로 다시 적었습니다. 홈페이지 VPS는 카페24가 아니라 iwinv입니다. 자료(DB)는 iwinv 한 곳에만 두고, LMS에서 받은 파일은 학원 LMS 서버의 도시바 하드 한 곳에 모아 AI 검색(RAG) 자료로 씁니다. 학원 LMS 서버에 DB를 따로 둔 것은 설계와 어긋난 것이어서 바로잡습니다.</p>
   <div class="tbl"><table>
     <tr><th>장비</th><th>맡는 일</th><th>두는 자료</th><th>두지 않는 것</th></tr>
     <tr><td class="k">iwinv VPS (바깥, 공개)</td><td>홈페이지(Next.js), REST(NestJS), DB(PostgreSQL). 학원 LMS 서버와 맥미니가 부르는 REST. 알리고·HRD-Net처럼 IP 등록이 필요한 바깥 API 호출</td><td>모든 업무 자료(사람, 직원, 과정, 회차, 수강, 출결, 일지, 변경 기록)의 원본 DB. 홈페이지에 필요한 리소스(이미지, 홈페이지 첨부)</td><td>LMS 화면. LMS에서 받은 파일. DB는 밖에서 직접 접속하지 못함</td></tr>
-    <tr><td class="k">학원 LMS 서버 itedu-lms (임시 삼성 PC, 서버 구역)</td><td>LMS 화면(직원·강사·훈련생), 스마트 교재, 파일 받기·내려주기. 자료는 iwinv REST로만 읽고 씀</td><td>SSD 238GB: 운영체제와 프로그램. <b>도시바 하드 466GB(/data)</b>: LMS에서 받은 모든 파일(서류, 사진, 증빙, 과제, 엑셀 원본, 교재·3D·영상)과 백업(iwinv DB 백업 사본 포함). 이 파일들은 AI 검색(RAG) 자료가 됨</td><td>업무 DB(원본은 iwinv). 홈페이지 리소스</td></tr>
-    <tr><td class="k">맥미니 (학원 안)</td><td>AI 에이전트, 로컬 모델, 도시바 하드 파일로 RAG 검색 색인 만들기</td><td>색인과 작업 기록</td><td>원본 DB를 직접 고치지 않음(REST로만). 원본 파일은 도시바 하드에 둠</td></tr>
+    <tr><td class="k">학원 LMS 서버 itedu-lms (임시 삼성 PC, 서버 구역)</td><td>LMS 화면(직원·강사·훈련생, 스마트 교재)과 파일 관리(받기·보관·내려주기). 자료는 iwinv REST로만 읽고 씀</td><td>SSD 238GB: 운영체제와 프로그램. <b>도시바 하드 466GB(/data)</b>: LMS에서 받은 모든 파일(서류, 사진, 증빙, 과제, 엑셀 원본, 교재·3D·영상)과 백업(iwinv DB 백업 사본 포함). 이 파일들은 AI 검색(RAG) 자료가 됨</td><td>업무 DB(원본은 iwinv). 홈페이지 리소스</td></tr>
+    <tr><td class="k">맥미니 (학원 안)</td><td>AI 에이전트, 로컬 LLM, Claude CLI, Codex. (도시바 하드 파일로 RAG 검색 색인 만들기는 Claude 제안)</td><td>에이전트 작업 기록, RAG 색인</td><td>원본 DB를 직접 고치지 않음(REST로만). 원본 파일은 도시바 하드에 둠</td></tr>
     <tr><td class="k">시놀로지 NAS (학원 안)</td><td>도시바 하드의 2차 백업 (Claude 제안, 원장 확인 필요)</td><td>파일 백업 사본</td><td>운영 중인 원본</td></tr>
     <tr><td class="k">사무실 PC</td><td>개발과 시험(클로드 코드), 깃 저장소에서 배포</td><td>코드</td><td>실제 개인정보</td></tr>
   </table></div>
@@ -3684,7 +3684,7 @@ ul.crud-links b.ck.C{background:var(--ok)} ul.crud-links b.ck.R{background:var(-
     <tr><td class="k">도시바 하드</td><td>리눅스 형식(ext4)으로 포맷해 /data 로 연결, 재부팅 때 자동 연결. 폴더: /data/smartlms/files(LMS 파일), /data/backup(백업)</td><td><span class="chip ok">완료 2026-11-29</span></td></tr>
     <tr><td class="k">배포 역할 나눔</td><td>서버마다 /etc/smartlms/role.env 의 SMARTLMS_ROLE 로 띄울 프로그램을 정함. iwinv=vps(홈페이지+REST+DB), 학원 서버=lms(LMS 화면만). 학원 서버는 iwinv 연결 전까지 all(시험)</td><td><span class="chip ok">완료 2026-11-29</span></td></tr>
     <tr><td class="k">iwinv에 기준 정보 REST 배포</td><td>직원 가입·승인, 기준 정보 표 13개, 엑셀 올리기, 바꾼 기록. DB 표 이전 0003 적용(배포 전 백업)</td><td><span class="chip ok">완료 2026-11-29</span></td></tr>
-    <tr><td class="k">학원 서버 ↔ iwinv 연결</td><td>REST는 글자 자료와 로그인 정보가 오가므로 암호화된 길로만 잇습니다. iwinv를 테일스케일에 넣어(원장 로그인 필요) 그 길로 부르고, 학원 서버의 DB·REST는 끄고 비웁니다</td><td><span class="chip open">진행 중</span></td></tr>
+    <tr><td class="k">학원 서버 ↔ iwinv 연결</td><td>REST는 글자 자료와 로그인 정보가 오가므로 암호화된 길로만 잇습니다. iwinv를 테일스케일(itedu-web)에 넣고 학원 서버 Nginx가 /api 를 그 길로 넘김. 학원 서버의 REST·홈페이지는 내리고 DB는 끔(자료는 아직 지우지 않음)</td><td><span class="chip ok">완료 2026-11-29</span></td></tr>
     <tr><td class="k">파일 받기 기능</td><td>학원 서버에 파일 받기 프로그램을 두고, 파일은 도시바 하드에 저장하며 파일 정보(이름, 크기, 해시, 누가 올렸는지)는 iwinv DB에 적습니다</td><td><span class="chip open">다음</span></td></tr>
   </table></div>
 
