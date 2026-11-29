@@ -3676,6 +3676,7 @@ ul.crud-links b.ck.C{background:var(--ok)} ul.crud-links b.ck.R{background:var(-
     <tr><td class="k">iwinv VPS (바깥, 공개)</td><td>홈페이지(Next.js), REST(NestJS), DB(PostgreSQL). 학원 LMS 서버와 맥미니가 부르는 REST. 알리고·HRD-Net처럼 IP 등록이 필요한 바깥 API 호출</td><td>모든 업무 자료(사람, 직원, 과정, 회차, 수강, 출결, 일지, 변경 기록)의 원본 DB. 홈페이지에 필요한 리소스(이미지, 홈페이지 첨부)</td><td>LMS 화면. LMS에서 받은 파일. DB는 밖에서 직접 접속하지 못함</td></tr>
     <tr><td class="k">학원 LMS 서버 itedu-lms (임시 삼성 PC, 서버 구역)</td><td>LMS 화면(직원·강사·훈련생, 스마트 교재)과 파일 관리(받기·보관·내려주기). 자료는 iwinv REST로만 읽고 씀</td><td>SSD 238GB: 운영체제와 프로그램. <b>도시바 하드 466GB(/data)</b>: LMS에서 받은 모든 파일(서류, 사진, 증빙, 과제, 엑셀 원본, 교재·3D·영상)과 백업(iwinv DB 백업 사본 포함). 이 파일들은 AI 검색(RAG) 자료가 됨</td><td>업무 DB(원본은 iwinv). 홈페이지 리소스</td></tr>
     <tr><td class="k">맥미니 (학원 안)</td><td>AI 에이전트, 로컬 LLM, Claude CLI, Codex. (도시바 하드 파일로 RAG 검색 색인 만들기는 Claude 제안)</td><td>에이전트 작업 기록, RAG 색인</td><td>원본 DB를 직접 고치지 않음(REST로만). 원본 파일은 도시바 하드에 둠</td></tr>
+    <tr><td class="k">화면 리소스 (사용자 결정 2026-11-29)</td><td colspan="3">이미지, 아이콘, 3D 그림, 글꼴처럼 화면에 필요한 리소스는 화면(사이트)마다 따로 관리합니다. 홈페이지 리소스는 iwinv(/opt/smartlms/assets/resources), LMS 리소스는 학원 LMS 서버(LMS 앱의 public 폴더, 배포 때 함께 올라감). 서로 빌려 쓰지 않고, 사용자가 올린 파일(도시바 하드 /data)과도 섞지 않습니다. 사용자가 올린 파일만 RAG 자료가 됩니다.</td></tr>
     <tr><td class="k">시놀로지 NAS (학원 안)</td><td>도시바 하드의 2차 백업 (Claude 제안, 원장 확인 필요)</td><td>파일 백업 사본</td><td>운영 중인 원본</td></tr>
     <tr><td class="k">사무실 PC</td><td>개발과 시험(클로드 코드), 깃 저장소에서 배포</td><td>코드</td><td>실제 개인정보</td></tr>
   </table></div>
