@@ -366,7 +366,7 @@ ul.crud-links b.ck.C{background:var(--ok)} ul.crud-links b.ck.R{background:var(-
   <h1>스마트LMS 설계도</h1>
   <p>아이티에듀넷의 수요조사부터 과정 환류까지를 하나로 잇는 학습관리시스템을 처음부터 새로 설계하는 문서입니다.</p>
   <div class="meta">
-    <span><b>최종 수정</b> 2026-11-30 16:58</span>
+    <span><b>최종 수정</b> 2026-11-30 19:28</span>
     <span><b>단계</b> 설계 중 (구현 전)</span>
     <span><b>작성</b> Claude, 사용자와 함께 조정</span>
   </div>
@@ -4297,6 +4297,7 @@ if(window.ResizeObserver){new ResizeObserver(function(){if(!fitted&&fit()){fitte
 
   <div class="tbl hist"><table>
     <tr><th>시각</th><th>변경</th><th>내용</th></tr>
+    <tr><td>2026-11-30 19:28</td><td class="k">개발</td><td>과정 설계: NCS 훈련기준(연도판)을 한국직업능력심사평가원 공고 「NCS 훈련기준 조정(N직종)_YYYY년도 심사평가 반영」 목록에서 고르기(/api/v1/ncs/standards, 최신 표시·최신으로·공고 보기). 내년 과정은 올해 최신 기준으로 설계. NCS 능력단위 차수 고르기(NCS005)는 NCS 전체 이력이라 뺌. 일일 훈련시간은 교시 수(1교시=50분+10분). 설계 1번에 SQF 과정 폴더 훈련실시계획서의 기본정보·교과목 21개(900시간)·능력단위 요소를 넣음.</td></tr>
     <tr><td>2026-11-30 16:58</td><td class="k">개발</td><td>과정 설계 개요: 직종(세분류)을 NCS 대·중·소·세분류로 골라 더하기(맨 앞 주직종★, mainSubdId), NCS 분류체계 받아오기(openapi1, /api/v1/ncs/classes). 교과과정 일정 묶음: 훈련·점심 시각 → 일일 훈련시간, 총 훈련시간 ÷ 일일 → 훈련일수, 주말과정(토·일), 재량휴무일, 과정개설일 → 공휴일(특일정보 API, /api/v1/holidays)·주말·재량휴무일을 빼고 과정종료일, 개설~종료로 훈련기간(개월). course_design 일정 칸(0027).</td></tr>
     <tr><td>2026-11-30 16:44</td><td class="k">개발</td><td>과정 설계 화면 새 디자인: 목록은 상태별 숫자 칸 + 카드형 행(흐름 점·편성/교수계획서/요건 진행 막대). 상세는 핵심 숫자 머리(총 시간·기간·인원·교과목·요건) + 7단계 흐름 + 다음 할 일. 개요는 한 줄에 한 칸, 칸마다 「?」 도움말 말풍선, 아래 저장 막대. 과정분류를 6개(내일배움(계좌제)·국가기간전략산업직종·경남지역산업직종·사업주위탁·일반과정·테스트)로, 훈련과정 유형=양성/향상. course_design에 hrd_url·intro·why_points 칸(0026).</td></tr>
     <tr><td>2026-11-30 16:29</td><td class="k">개발</td><td>시설 관리 대장: 이번 주 칸을 대장에서 바로 눌러 ○·X, 「N주차 저장하기」(X가 있으면 이상 내용 창). 내 정보 「도장·서명」(직접 서명 또는 그림 올리기, file_link kind=sign) — 결재 칸에 이름 대신 찍힘. 날짜 칸은 숫자 입력(19800101)과 달력 고르기 둘 다. 대표 입사일 = 기관 창립일(establish_date). 강의실 좌석 21석(강사용 포함). 우편번호 찾기 주소 t1.daumcdn.net → t1.kakaocdn.net(2026-11-30 종료).</td></tr>
