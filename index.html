@@ -357,6 +357,7 @@ ul.crud-links b.ck.C{background:var(--ok)} ul.crud-links b.ck.R{background:var(-
     <li><a href="#system">시스템 구성 검토안</a></li>
     <li><a href="#apitest">API 테스트</a></li>
     <li><a href="#network">네트워크 구성</a></li>
+    <li><a href="#lifecycle">목적 기반 프로젝트 관리</a></li>
     <li><a href="#history">변경 이력</a></li>
   </ol>
 </nav>
@@ -4293,6 +4294,54 @@ if(window.ResizeObserver){new ResizeObserver(function(){if(!fitted&&fit()){fitte
   </table></div>
 </section>
 
+<section id="lifecycle">
+  <h2><span class="num"></span>목적 기반 프로젝트 관리</h2>
+  <p class="lead">사용자 요청(2026-12-23): 모든 기능과 프로젝트의 최초 목적, 개발, 수정, 검증, 운영을 인과관계로 추적하고 다섯 가지 관점으로 나누어 본다. <span class="chip prop">GPT 설계 반영 초안 · Claude 검토 전</span></p>
+  <p class="src">이 화면은 설계도에 기록된 기능과 DB(crud-data), 배치 플로우(bflow-data)를 읽는 조회용 시범 화면입니다. 별도 운영 DB가 아니며, 설계도에 적힌 구현·배포 기록은 실제 재검증 결과가 아닙니다. 기존 데이터의 목적 ID·이력 ID·코드/테스트/배포 증거 연결은 아직 완성되지 않았습니다.</p>
+  <style>
+  #lifecycle .lc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+  #lifecycle .lc-tabs button,#lifecycle .lc-link{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px;cursor:pointer;font:inherit;font-size:.9rem;text-align:left}
+  #lifecycle .lc-tabs button[aria-selected="true"]{background:var(--accent);color:white;border-color:var(--accent)}
+  #lifecycle .lc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+  #lifecycle .lc-card{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}
+  #lifecycle .lc-card strong{font-size:1.6rem;display:block;font-weight:600;color:var(--accent)}
+  #lifecycle .lc-card small,#lifecycle .lc-muted{color:var(--muted);font-size:.85rem}
+  #lifecycle .lc-bar{height:5px;border-radius:4px;background:var(--line);overflow:hidden;margin:9px 0}
+  #lifecycle .lc-bar span{display:block;height:100%;background:var(--accent)}
+  #lifecycle .lc-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0}
+  #lifecycle .lc-controls label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+  #lifecycle select,#lifecycle input{max-width:100%;padding:8px 10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+  #lifecycle .lc-tree details{margin:8px 0 8px 18px;border-left:1px solid var(--line);padding:4px 0 4px 14px}
+  #lifecycle summary{cursor:pointer;font-weight:600}
+  #lifecycle .lc-chain{display:flex;align-items:stretch;gap:24px;overflow-x:auto;padding:12px 0}
+  #lifecycle .lc-node{position:relative;flex:0 0 236px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px;white-space:normal;overflow-wrap:anywhere}
+  #lifecycle .lc-node:not(:last-child):after{content:"→";position:absolute;right:-22px;top:45%;color:var(--muted)}
+  #lifecycle .lc-node[data-type="person"]{border-left-color:var(--prop)}
+  #lifecycle .lc-node[data-type="next"]{border-style:dashed;border-left-color:var(--open)}
+  #lifecycle .lc-node p{margin:8px 0;font-size:.9rem}
+  #lifecycle .lc-node small{display:block;color:var(--muted);font-size:.79rem}
+  #lifecycle .lc-table{overflow:auto} #lifecycle .lc-table table{width:100%;border-collapse:collapse}
+  #lifecycle .lc-table th,#lifecycle .lc-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:.88rem}
+  #lifecycle .lc-table th{color:var(--muted);font-weight:600}
+  #lifecycle .lc-tag{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:.76rem;margin:2px;color:var(--muted)}
+  #lifecycle .lc-empty{padding:16px;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
+  #lifecycle .lc-rule{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+  </style>
+  <div class="lc-tabs" id="lc-tabs" role="tablist" aria-label="프로젝트 관리 관점"></div>
+  <div id="lc-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+  <details class="lc-rule"><summary>공통 이력 규격과 적용 범위 (설계 초안)</summary>
+    <p>프로젝트 → 목적/하위 목적 → 업무 영역 → 기능 → 요구사항/설계 결정 → 개발·수정 → 검증 → 배포 → 운영 → 다음 변경. 기능 ID와 목적 버전을 유지하고 변경 이벤트를 추가하는 방식으로 관리한다. 변경 원인·이전 이벤트·영향받는 대상은 각각 별도 관계로 기록한다.</p>
+    <div class="tbl"><table><tr><th>구분</th><th>필수 연결 정보</th></tr>
+    <tr><td>목적</td><td>project_id, goal_id, goal_version, parent_goal_id, 원문 근거, 성공 기준, 승인</td></tr>
+    <tr><td>기능</td><td>feature_id, goal_id/goal_version, 기존 기능·설계·DB 식별자, 의존 관계</td></tr>
+    <tr><td>이력</td><td>event_id, feature_id, event_type, occurred_at, recorded_at, actor, source_ref, cause_event_ids, previous_event_ids, before, after, reason, approval</td></tr>
+    <tr><td>증거</td><td>commit_sha, test_run_ref, deployment_ref, environment, operation_log_ref, rollback_ref. 미확인과 해당 없음은 분리</td></tr>
+    <tr><td>상태</td><td>목적·승인·설계·구현·검증·배포·운영·목적 달성 각각 독립. 근거 없는 완료 표시 금지</td></tr></table></div>
+    <p>작업 전에는 목적·이력 조회, 작업 후에는 원인·결과·증거 기록. 목적 및 주요 요구 변경은 사용자 승인. 기존 이력은 삭제하지 않으며 미확인 과거 이력을 추정하지 않는다. 개인·인증 정보는 공개 설계도에 넣지 않는다. 우선 알림과 발송에 적용하여 검증하고 기존 연락장, GitHub, NAS 및 테스트 기록에 연결한다. 다른 프로젝트 데이터는 연동된 뒤 표시한다.</p>
+    <p class="src">원본 연결: <a href="#crud">기능과 DB</a> · <a href="#progress">배치 플로우</a> · <a href="#history">변경 이력</a> · <a href="#apitest">API 테스트</a> · <a href="#devorder">개발 순서</a>. 이 초안은 기존 업무 요구사항이나 실제 LMS 기능을 바꾸지 않는다.</p>
+  </details>
+</section>
+
 <section id="history">
   <h2><span class="num"></span>변경 이력</h2>
   <p class="lead">앞에서 정한 내용은 지우지 않고 남깁니다. 전제가 바뀐 곳은 여기에 기록합니다.</p>
@@ -4908,7 +4957,7 @@ renderTasks(); fillTaskSelect(); renderOps(); wire();
 (function(){
   var secs=[].slice.call(document.querySelectorAll("main > section")), bar=document.getElementById("topbar");
   if(!secs.length||!bar)return;
-  var GROUPS=[["과제 목록",["tasks"]],["GPT 의견",["gpt-opinions"]],["에이전트",["agents"]],["전체 설계",["flow","devorder","order","conditions"]],["상세설계",["detail","basedata","demand","coursedesign","evidence"]],["기능과 DB",["crud","erd"]],["디자인",["design"]],["참고와 이력",["samples","olddb","audit","system","history"]],["API 테스트",["apitest"]],["Tools",["tools"]],["배치 플로우",["progress"]],["네트워크 구성",["network"]]];
+  var GROUPS=[["과제 목록",["tasks"]],["GPT 의견",["gpt-opinions"]],["에이전트",["agents"]],["전체 설계",["flow","devorder","order","conditions"]],["상세설계",["detail","basedata","demand","coursedesign","evidence"]],["기능과 DB",["crud","erd"]],["디자인",["design"]],["참고와 이력",["samples","olddb","audit","system","history"]],["API 테스트",["apitest"]],["Tools",["tools"]],["배치 플로우",["progress"]],["프로젝트 관리",["lifecycle"]],["네트워크 구성",["network"]]];
   var NAMES={flow:"업무 흐름과 대분류",order:"결정 순서와 항목",devorder:"개발 순서",conditions:"먼저 정해 둔 조건",detail:"상세설계 현황",basedata:"기준 정보",demand:"수요조사",evidence:"근거 대조표",crud:"기능과 DB 연결도",erd:"ERD",design:"디자인",olddb:"기존 DB 구조",samples:"참고 샘플 비교",audit:"심사평가 지표와 데이터",system:"시스템 구성 검토안",tools:"Tools",progress:"배치 플로우",history:"변경 이력"};
   secs.forEach(function(s){var n=s.querySelector("h2 .num"); if(n)n.textContent="";
     var hs=[].slice.call(s.querySelectorAll(":scope > h3"));
@@ -5331,5 +5380,63 @@ SFLOW({root:"dfe",data:"devflow-data",strikeDone:true,key:"smartlms-devflow",lab
   }
 })();
 </script>
+<script>
+(function(){
+  "use strict";
+  var root=document.getElementById("lc-panel"),tabs=document.getElementById("lc-tabs");if(!root||!tabs)return;
+  var D=JSON.parse(document.getElementById("crud-data").textContent),B=JSON.parse(document.getElementById("bflow-data").textContent).s;
+  var areas=D.areas||[],nodes=B.nodes||[],links=B.links||[],topics=nodes.filter(function(n){return n.type==="topic";}),byId=new Map(nodes.map(function(n){return [n.id,n];}));
+  var ops=[];(D.uc||[]).forEach(function(u){Object.entries(u.ops||{}).forEach(function(pair){(pair[1]||[]).forEach(function(o,i){ops.push({area:u.area,obj:u.obj,kind:pair[0],index:i,label:o.label||"",done:o.done===true,deployed:o.deployed||"",tables:Array.from(new Set((o.r||[]).concat(o.w||[])))});});});});
+  var state={tab:0,area:areas[0]?areas[0].name:"",topic:topics[0]?topics[0].id:"",query:"",op:""};
+  var names=["전체 프로젝트 현황","목적 계보도","기능별 변경 이력","변경 영향도","운영 및 검증 현황"];
+  function el(tag,cls,txt,parent){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;if(parent)parent.appendChild(n);return n;}
+  function link(p,label,href){var a=el("a","lc-link",label,p);a.href=href;return a;}
+  function note(s){el("p","lc-muted",s,root);}
+  function card(p,title,value,sub){var c=el("div","lc-card",null,p);el("small",null,title,c);el("strong",null,value,c);el("small",null,sub,c);return c;}
+  function bar(p,n,d){var b=el("div","lc-bar",null,p);el("span",null,null,b).style.width=(d?100*n/d:0)+"%";}
+  function table(p,headers,rows){var wrap=el("div","lc-table",null,p),t=el("table",null,null,wrap),h=el("tr",null,null,el("thead",null,null,t));headers.forEach(function(x){el("th",null,x,h);});var body=el("tbody",null,null,t);rows.forEach(function(row){var tr=el("tr",null,null,body);row.forEach(function(x){var td=el("td",null,null,tr);if(x instanceof Node)td.appendChild(x);else td.textContent=x==null?"—":x;});});return wrap;}
+  function chooser(p,label,options,value,cb){var l=el("label",null,label,p),s=el("select",null,null,l);options.forEach(function(o){var q=el("option",null,o[1],s);q.value=o[0];});s.value=value;s.addEventListener("change",function(){cb(s.value);});return s;}
+  function opKey(o){return [o.area,o.obj,o.kind,o.index].join("|");}
+  function jump(tab,area,topic){if(area!=null)state.area=area;if(topic!=null)state.topic=topic;state.tab=tab;state.query="";render();}
+  function button(label,fn){var b=el("button","lc-link",label);b.type="button";b.addEventListener("click",fn);return b;}
+  function groupList(){return Array.from(new Set(areas.map(function(a){return a.group;})));}
+  function inArea(a){return ops.filter(function(o){return o.area===a;});}
+  function matchingTopic(a){return topics.find(function(t){return t.title===a;});}
+  function related(rootId){var seen=new Set(),q=[rootId],arr=[];while(q.length){var id=q.shift();if(seen.has(id))continue;seen.add(id);var n=byId.get(id);if(n)arr.push(n);links.filter(function(l){return l.a===id;}).forEach(function(l){q.push(l.b);});}return arr;}
+  function drawChain(p,id,visited){if(visited.has(id))return;var n=byId.get(id);if(!n)return;visited.add(id);var c=el("article","lc-node",null,p);c.dataset.type=n.type;el("small",null,({tool:"도구 결정",person:"사용자 결정",step:"기록된 조치",next:"남은 확인",topic:"주제"})[n.type]||n.type,c);el("b",null,n.title,c);if(n.st)el("p",null,"설계 상태: "+n.st,c);if(n.meta)el("small",null,n.meta,c);if(n.out)el("p",null,"반영 위치: "+n.out,c);el("small",null,"원본 ID: "+n.id,c);}
+  function overview(){note("현재 연결된 프로젝트는 스마트LMS 하나입니다. 다음 수치는 설계도에 기록된 CRUD 작업 건수이며 전체 업무의 완성률이나 서비스 가동률이 아닙니다.");
+    var g=el("div","lc-grid",null,root),done=ops.filter(function(o){return o.done;}).length,dep=ops.filter(function(o){return o.deployed;}).length;
+    card(g,"연결 프로젝트","1","스마트LMS");card(g,"업무 영역",areas.length,"기능·DB 원본 기준");card(g,"구현 표시",done+" / "+ops.length,"설계도 표시 기준");card(g,"명시적 배포 기록",dep,"환경별 실제 확인은 별도");card(g,"배치 플로우 이력 노드",nodes.length,"주제·도구·결정·조치 포함");card(g,"실시간 운영","미연동","장애·가동률 확인 불가");
+    el("h3",null,"업무 영역별 기록 현황",root);
+    groupList().forEach(function(gr){var d=el("details","lc-card",null,root);d.open=true;el("summary",null,gr,d);table(d,["업무 영역","구현 표시","명시 배포 기록","상세"],areas.filter(function(a){return a.group===gr;}).map(function(a){var os=inArea(a.name);return [a.name,os.filter(function(o){return o.done;}).length+" / "+os.length,os.filter(function(o){return o.deployed;}).length,button("검증 현황",function(){jump(4,a.name);})];}));});
+  }
+  function lineage(){note("설계도 명시 목적: 아이티에듀넷의 수요조사부터 과정 환류까지를 하나로 잇는 학습관리시스템. 아래 계층은 기존 업무 분류이며, 개별 목적 ID와 성공 기준은 아직 연결되지 않았습니다.");
+    var tree=el("div","lc-tree",null,root);var top=el("details","lc-card",null,tree);top.open=true;el("summary",null,"스마트LMS · 프로젝트 목적",top);
+    groupList().forEach(function(gr){var gd=el("details",null,null,top);el("summary",null,gr,gd);areas.filter(function(a){return a.group===gr;}).forEach(function(a){var ad=el("details",null,null,gd);el("summary",null,a.name+" · 하위 목적 미등록",ad);if(a.sid)link(ad,"상세설계 원문","#"+a.sid);var objects=Array.from(new Set(inArea(a.name).map(function(o){return o.obj;})));objects.forEach(function(obj){var dd=el("details",null,null,ad);el("summary",null,obj,dd);inArea(a.name).filter(function(o){return o.obj===obj;}).forEach(function(o){el("p","lc-muted",o.label+" · "+(o.done?"구현 표시 있음":"구현 표시 없음"),dd);});});var mt=matchingTopic(a.name);if(mt)ad.appendChild(button("동명 주제 이력",function(){jump(2,a.name,mt.id);}));});});
+  }
+  function history(){note("배치 플로우 원본의 주제·도구·의사결정·조치를 그대로 표시합니다. 기능별 목적/이유/코드/테스트 연결은 근거가 있는 경우에만 추가합니다. 현재 기존 변경 이력과 CRUD 작업의 일대일 연결은 미확인입니다.");
+    var c=el("div","lc-controls",null,root);chooser(c,"이력 주제",topics.map(function(t){return [t.id,t.title];}),state.topic,function(v){state.topic=v;render();});link(c,"원본 노드 편집","#progress");link(c,"전체 변경 이력 원문","#history");
+    var topic=byId.get(state.topic);if(!topic)return;el("h3",null,topic.title,root);var connected=related(topic.id),tools=connected.filter(function(n){return n.type==="tool";});tools.forEach(function(t){el("h4",null,t.title,root);var chain=el("div","lc-chain",null,root);var visited=new Set();related(t.id).forEach(function(n){drawChain(chain,n.id,visited);});var direct=related(t.id);var rr=links.filter(function(l){return direct.some(function(n){return n.id===l.a;})&&direct.some(function(n){return n.id===l.b;});});if(rr.length)el("p","lc-muted","원본 연결: "+rr.map(function(l){return l.a+" → "+l.b;}).join(" · "),root);});
+    el("div","lc-empty","추가로 연결해야 할 증거: 최초 목적/요구사항 버전, 변경 원인, Git 커밋, 테스트 결과, 배포 환경, 실제 운영 로그. 연결되지 않은 항목은 완료로 판정하지 않습니다.",root);
+  }
+  function impact(){note("선택한 기능의 읽기·쓰기 테이블을 공유하는 다른 CRUD 작업을 후보로 보여줍니다. 실제 코드 의존성이나 변경 영향이 입증된 것은 아닙니다.");
+    var c=el("div","lc-controls",null,root);chooser(c,"업무 영역",areas.map(function(a){return [a.name,a.name];}),state.area,function(v){state.area=v;state.op="";render();});var os=inArea(state.area);if(!os.length){el("div","lc-empty","등록된 CRUD 작업 없음",root);return;}
+    if(!os.some(function(o){return opKey(o)===state.op;}))state.op=opKey(os[0]);chooser(c,"변경 대상 기능",os.map(function(o){return [opKey(o),o.obj+" / "+o.label];}),state.op,function(v){state.op=v;render();});var selected=os.find(function(o){return opKey(o)===state.op;});
+    var shared=ops.filter(function(o){return o!==selected&&o.tables.some(function(t){return selected.tables.indexOf(t)>=0;});});var g=el("div","lc-grid",null,root);card(g,"연결 테이블",selected.tables.length,selected.tables.join(", ")||"없음");card(g,"공유 테이블 작업 후보",shared.length,"영향 확정 아님");card(g,"관련 업무 영역",new Set(shared.map(function(o){return o.area;})).size,"테이블 공유 기준");table(root,["후보 업무","기능","공유 테이블"],shared.map(function(o){return [o.area,o.label,o.tables.filter(function(t){return selected.tables.indexOf(t)>=0;}).join(", ")];}));
+    el("div","lc-empty","목적 변경의 하위 요구사항 전파, 외부 API·에이전트·코드 의존성 및 프로젝트 간 영향은 별도 관계가 등록되어야 확인할 수 있습니다.",root);
+  }
+  function verification(){note("구현 표시와 명시적 배포 기록은 기존 설계도 원문 기준입니다. 기능 단위 테스트와 운영 로그가 연결되지 않아 실제 성공 또는 실패는 판정하지 않습니다.");
+    var c=el("div","lc-controls",null,root);chooser(c,"업무 영역",[["","전체 영역"]].concat(areas.map(function(a){return [a.name,a.name];})),state.area,function(v){state.area=v;render();});var lab=el("label",null,"기능 검색",c),q=el("input",null,null,lab);q.type="search";q.value=state.query;var target=el("div",null,null,root);
+    function fill(){target.textContent="";var os=ops.filter(function(o){return (!state.area||o.area===state.area)&&(!state.query||(o.label+" "+o.obj+" "+o.area).toLowerCase().indexOf(state.query.toLowerCase())>=0);});el("p","lc-muted",os.length+"개 작업 · 검증/운영 연결 증거 미등록",target);table(target,["업무 영역 / 기능","구현 기록","배포 기록","검증","운영"],os.map(function(o){return [o.area+" / "+o.label,o.done?"구현 표시 있음":"미표시",o.deployed||"개별 배포 근거 미연결","미확인","미확인"];}));}
+    q.addEventListener("input",function(){state.query=q.value;fill();});fill();link(root,"API 시험 원문","#apitest");link(root,"개발 진행 원문","#devorder");
+  }
+  var funcs=[overview,lineage,history,impact,verification];
+  names.forEach(function(name,i){var b=el("button",null,name,tabs);b.type="button";b.id="lc-tab-"+i;b.setAttribute("role","tab");b.setAttribute("aria-controls","lc-panel");b.addEventListener("click",function(){jump(i);});});
+  tabs.addEventListener("keydown",function(e){if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();var i=e.key==="Home"?0:e.key==="End"?names.length-1:(state.tab+(e.key==="ArrowLeft"?-1:1)+names.length)%names.length;jump(i);tabs.children[i].focus();});
+  function render(){root.textContent="";Array.from(tabs.children).forEach(function(b,i){b.setAttribute("aria-selected",String(i===state.tab));b.tabIndex=i===state.tab?0:-1;});root.setAttribute("aria-labelledby","lc-tab-"+state.tab);funcs[state.tab]();}
+  render();
+})();
+</script>
+
 </body>
 </html>
